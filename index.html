@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Annotation Review App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>Image Annotation Review Tool</h1>
+            <div class="upload-section" id="uploadSection">
+                <input type="file" id="fileInput" accept=".xlsx,.xls" />
+                <label for="fileInput" class="upload-btn">
+                    📁 Upload Excel File
+                </label>
+                <input type="file" id="imageInput" multiple accept="image/*" style="display: none;" />
+                <label for="imageInput" class="upload-btn secondary">
+                    🖼️ Upload Images (Optional)
+                </label>
+                <div class="file-info" id="fileInfo"></div>
+                <div class="upload-instructions">
+                    <p>1. Upload your Excel file with image annotations</p>
+                    <p>2. Optionally upload corresponding image files</p>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content" id="mainContent" style="display: none;">
+            <div class="navigation-bar">
+                <button id="prevBtn" class="nav-btn">← Previous</button>
+                <span class="row-counter" id="rowCounter">Row 1 of 0</span>
+                <button id="nextBtn" class="nav-btn">Next →</button>
+            </div>
+
+            <div class="image-panels">
+                <!-- Top Row: Raw, Auto, Comparison -->
+                <div class="panel-row top-row">
+                    <div class="panel" id="rawPanel">
+                        <h3>Raw Image</h3>
+                        <div class="image-container">
+                            <img id="rawImage" class="zoomable-image" />
+                        </div>
+                    </div>
+
+                    <div class="panel" id="autoPanel">
+                        <h3>Auto Annotation</h3>
+                        <div class="image-container">
+                            <img id="autoImage" class="zoomable-image" />
+                        </div>
+                    </div>
+
+                    <div class="panel" id="comparisonPanel">
+                        <h3>Comparison</h3>
+                        <div class="image-container">
+                            <img id="comparisonImage" class="zoomable-image" />
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Row: Worker 1, Worker 2 -->
+                <div class="panel-row bottom-row">
+                    <div class="panel" id="worker1Panel">
+                        <h3>Worker 1 Annotation</h3>
+                        <div class="image-container">
+                            <img id="worker1Image" class="zoomable-image" />
+                        </div>
+                    </div>
+
+                    <div class="panel" id="worker2Panel">
+                        <h3>Worker 2 Annotation</h3>
+                        <div class="image-container">
+                            <img id="worker2Image" class="zoomable-image" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row-data" id="rowData">
+                <h3>Row Information</h3>
+                <div id="rowDetails"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
